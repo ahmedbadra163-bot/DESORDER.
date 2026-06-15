@@ -1,0 +1,204 @@
+/* DESORDRE — PRODUCT PAGE — tamedpsychotic style */
+
+body { padding-top: calc(var(--header-h) + 38px); }
+
+.product-layout { padding: 2.5rem 0 5rem; }
+
+.product-breadcrumb {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  margin-bottom: 2rem;
+}
+
+.product-breadcrumb a { color: var(--grey-2); }
+.product-breadcrumb a:hover { color: var(--black); }
+.product-breadcrumb span { margin: 0 0.4rem; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) { .product-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* Images */
+.product-images { position: sticky; top: calc(var(--header-h) + 60px); }
+
+.product-main-img {
+  aspect-ratio: 3/4;
+  background: var(--bg-dark);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.product-main-img img { max-width: 85%; max-height: 85%; object-fit: contain; transition: transform var(--t3); }
+.product-main-img:hover img { transform: scale(1.03); }
+
+.product-thumbnails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+
+.product-thumb {
+  aspect-ratio: 1;
+  background: var(--bg-dark);
+  border: 1px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--t1);
+}
+
+.product-thumb.active, .product-thumb:hover { border-color: var(--black); }
+.product-thumb img { max-width: 70%; max-height: 70%; object-fit: contain; }
+
+/* Info */
+.product-badge-row { display: flex; gap: 0.4rem; margin-bottom: 0.75rem; }
+
+.product-badge {
+  display: inline-block;
+  background: var(--black);
+  color: var(--bg);
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-collection-link {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  margin-bottom: 0.6rem;
+  display: block;
+  transition: color var(--t1);
+}
+.product-collection-link:hover { color: var(--black); }
+
+.product-name {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: var(--black);
+}
+
+.product-price-row { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+
+.product-price { font-family: var(--font-head); font-size: 1.5rem; font-weight: 400; color: var(--black); }
+.product-price-old { font-size: 0.9rem; color: var(--grey-3); text-decoration: line-through; }
+
+.product-desc {
+  font-size: 0.82rem;
+  color: var(--grey-2);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-option-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+.size-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+
+.size-btn {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--grey-2);
+  transition: all var(--t1);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.size-btn:hover { border-color: var(--black); color: var(--black); }
+.size-btn.active { border-color: var(--black); background: var(--black); color: var(--bg); }
+
+.color-grid { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+
+.color-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--t1);
+  outline-offset: 3px;
+}
+
+.color-btn.active, .color-btn:hover { outline: 1px solid var(--black); }
+
+.qty-row { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+
+.qty-selector {
+  display: flex; align-items: center;
+  border: 1px solid var(--border);
+  height: 50px;
+}
+
+.qty-btn { width: 42px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--grey-3); transition: color var(--t1); }
+.qty-btn:hover { color: var(--black); }
+
+.qty-input {
+  width: 44px; height: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--black);
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  background: transparent;
+}
+
+.btn-add-to-cart { flex: 1; height: 50px; font-size: 0.72rem; }
+
+.product-features { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+.product-feature-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 0.6rem; font-size: 0.78rem; color: var(--grey-2);
+}
+
+.product-feature-icon { width: 16px; height: 16px; fill: var(--black); flex-shrink: 0; }
+
+/* Accordion */
+.accordion { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.accordion-item { border-bottom: 1px solid var(--border); }
+
+.accordion-header {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--black);
+  transition: color var(--t1);
+}
+.accordion-header:hover { color: var(--grey-2); }
+
+.accordion-icon { font-size: 1.1rem; color: var(--grey-3); transition: transform var(--t1); }
+.accordion-item.open .accordion-icon { transform: rotate(45deg); }
+
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height var(--t2); }
+.accordion-item.open .accordion-content { max-height: 400px; }
+
+.accordion-text { padding: 0 0 1rem; font-size: 0.8rem; color: var(--grey-2); line-height: 1.85; }
+
+/* Related */
+.related-section { padding: 4rem 0; border-top: 1px solid var(--border); }
+
+.related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 900px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }

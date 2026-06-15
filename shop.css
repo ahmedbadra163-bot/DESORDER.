@@ -1,0 +1,160 @@
+/* DESORDRE — SHOP PAGE — tamedpsychotic style */
+
+body { padding-top: calc(var(--header-h) + 38px); }
+
+/* Page Header */
+.page-header {
+  padding: 3.5rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-light);
+}
+
+.page-breadcrumb {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  margin-bottom: 0.75rem;
+}
+
+.page-breadcrumb a { color: var(--grey-2); }
+.page-breadcrumb a:hover { color: var(--black); }
+.page-breadcrumb span { margin: 0 0.4rem; }
+
+.page-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--black);
+}
+
+.page-subtitle { font-size: 0.8rem; color: var(--grey-3); margin-top: 0.4rem; }
+
+/* Shop Layout */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+}
+
+@media (max-width: 900px) { .shop-layout { grid-template-columns: 1fr; } }
+
+/* Filter Sidebar */
+.filter-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 60px);
+  align-self: start;
+}
+
+.filter-sidebar-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-group { margin-bottom: 2rem; }
+
+.filter-group-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 0.85rem;
+}
+
+.filter-options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--grey-2);
+  transition: color var(--t1);
+}
+
+.filter-option:hover, .filter-option.active { color: var(--black); }
+
+.filter-option input[type="checkbox"] {
+  width: 13px; height: 13px;
+  border: 1px solid var(--border);
+  appearance: none;
+  cursor: pointer;
+  accent-color: var(--black);
+  position: relative;
+}
+
+.filter-option input:checked { background: var(--black); }
+
+/* Grid Controls */
+.shop-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.shop-grid-count {
+  font-size: 0.68rem;
+  color: var(--grey-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.shop-sort-select {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  background: var(--bg-light);
+  cursor: pointer;
+}
+
+.shop-sort-select option { background: var(--bg-light); color: var(--black); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem 1rem;
+}
+
+@media (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .products-grid { grid-template-columns: 1fr; } }
+
+.mobile-filter-toggle {
+  display: none;
+  width: 100%;
+  margin-bottom: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+@media (max-width: 900px) {
+  .mobile-filter-toggle { display: flex; }
+  .filter-sidebar { position: static; display: none; }
+  .filter-sidebar.open { display: block; }
+}

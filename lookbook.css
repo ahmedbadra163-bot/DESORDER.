@@ -1,0 +1,122 @@
+/* DESORDRE — LOOKBOOK PAGE — tamedpsychotic style */
+
+body { padding-top: calc(var(--header-h) + 38px); }
+
+.lookbook-page-header {
+  padding: 4rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.lookbook-hero-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey-3); display: block; margin-bottom: 0.75rem; }
+
+.lookbook-hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--black);
+}
+
+.lookbook-hero-desc { font-size: 0.82rem; color: var(--grey-3); margin: 0.75rem auto 0; max-width: 420px; line-height: 1.8; }
+
+/* Tabs */
+.lookbook-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 2rem 0 0;
+}
+
+.lookbook-tab {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  cursor: pointer;
+  transition: all var(--t1);
+  border-bottom: 2px solid transparent;
+}
+
+.lookbook-tab:hover { color: var(--black); }
+.lookbook-tab.active { color: var(--black); border-bottom-color: var(--black); }
+
+/* Lookbook Grid */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 420px;
+  gap: 2px;
+  background: var(--border);
+  padding: 2px 0;
+}
+
+.lookbook-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-dark);
+  cursor: pointer;
+}
+
+.lookbook-item.tall { grid-row: span 2; }
+.lookbook-item.wide { grid-column: span 2; }
+
+.lookbook-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88);
+  transition: transform var(--t3), filter var(--t3);
+}
+
+.lookbook-item:hover img { transform: scale(1.04); filter: brightness(0.72); }
+
+.lookbook-item-overlay {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(12,12,12,0.6) 0%, transparent 100%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--t2), transform var(--t2);
+}
+
+.lookbook-item:hover .lookbook-item-overlay { opacity: 1; transform: translateY(0); }
+
+.lookbook-item-title {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.lookbook-item-tag { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: block; margin-bottom: 0.75rem; }
+
+.lookbook-item-shop-btn {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+  padding-bottom: 1px;
+  transition: border-color var(--t1);
+}
+
+.lookbook-item-shop-btn:hover { border-color: var(--white); color: var(--white); }
+
+@media (max-width: 768px) {
+  .lookbook-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 280px; }
+  .lookbook-item.wide { grid-column: span 1; }
+}
+@media (max-width: 480px) {
+  .lookbook-grid { grid-template-columns: 1fr; grid-auto-rows: 320px; }
+  .lookbook-item.tall { grid-row: span 1; }
+}
